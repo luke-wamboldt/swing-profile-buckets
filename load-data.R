@@ -3,6 +3,7 @@ library(tidyverse)
 library(ggplot2)
 library(ggthemes)
 library(ggrepel)
+library(scales)
 
 setwd("/Users/lukewamboldt/Desktop/R-Projects/Baseball-Projects/swing-profile-buckets")
 

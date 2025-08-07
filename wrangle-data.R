@@ -4,9 +4,12 @@ contact_point_quantile <- quantile(bat_tracking$avg_intercept_y_vs_batter, probs
 bat_speed_quantile <- quantile(bat_tracking$avg_bat_speed, probs = c(1/3, 2/3))
 attack_direction_quantile <- quantile(bat_tracking$attack_direction, probs = c(1/3, 2/3))
 
-ind <- match(bat_tracking$id, xstats$player_id)
+bat_tracking_100 <- bat_tracking %>%
+  filter(competitive_swings >= 100)
 
-data <- bat_tracking %>%
+ind <- match(bat_tracking_100$id, xstats$player_id)
+
+data <- bat_tracking_100 %>%
   select(name, avg_bat_speed, swing_tilt, attack_angle, attack_direction, avg_intercept_y_vs_batter) %>%
   mutate(wOBA = round(xstats$woba[ind], 3), xwOBA = round(xstats$est_woba[ind], 3)) %>%
   mutate(swing_tilt_cat = ifelse(swing_tilt > max(swing_tilt_quantile), "Steep Swing Path Tilt",
